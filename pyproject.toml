@@ -5,3 +5,17 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "01-class-based",
+    "02-decorator-based",
+    "03-protocol-based",
+    "04-functional",
+    "05-config-driven",
+    "06-dataclass-env",
+    "07-builder-pattern",
+    "08-mixin-composition",
+    "09-plugin-system",
+    "10-dsl-based",
+]
