@@ -1,0 +1,70 @@
+# Example configuration for a shell-based RL environment
+# This demonstrates using shell commands for step execution
+
+name: bash_assistant_env
+max_turns: 10
+timeout: 600
+
+runtime:
+  type: docker
+  image: "ubuntu:22.04"
+
+  environment:
+    DEBIAN_FRONTEND: "noninteractive"
+
+  volumes:
+    - "./workspace:/workspace"
+
+dataset:
+  type: jsonl
+  path: "data/bash_tasks.jsonl"
+
+reset:
+  prompt_template: |
+    You are a bash scripting assistant. Help solve the following task:
+
+    Task: {{ task.prompt }}
+
+    {% if task.metadata.get('initial_files') %}
+    Initial files available:
+    {% for file in task.metadata.initial_files %}
+    - {{ file }}
+    {% endfor %}
+    {% endif %}
+
+    Provide your bash commands to solve this task.
+
+  setup_commands:
+    - "cd /workspace"
+    - "apt-get update -qq"
+    - "apt-get install -y -qq curl wget git"
+
+step:
+  type: shell
+
+  # Command template - the action is the bash command
+  command: "{{ action }}"
+
+  observation_template: |
+    Command: {{ action }}
+    Exit code: {{ response.return_code }}
+
+    {% if response.success %}
+    Output:
+    {{ response.output }}
+    {% else %}
+    Error:
+    {{ response.error }}
+    {% endif %}
+
+  done_condition: "response.get('return_code', 1) == 0 and 'DONE' in response.get('output', '')"
+
+  reward_rules:
+    - when: "response.get('return_code', 1) == 0 and 'DONE' in response.get('output', '')"
+      reward: 1.0
+    - when: "response.get('return_code', 1) == 0"
+      reward: 0.5
+    - reward: 0.0
+
+scoring:
+  type: final_reward

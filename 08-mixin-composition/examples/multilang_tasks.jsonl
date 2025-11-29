@@ -1,0 +1,5 @@
+{"id": "py001", "prompt": "Write a function to calculate fibonacci numbers", "metadata": {"language": "python", "difficulty": 3}, "runtime_key": "python"}
+{"id": "js001", "prompt": "Create a function to validate email addresses", "metadata": {"language": "javascript", "difficulty": 4}, "runtime_key": "javascript"}
+{"id": "rs001", "prompt": "Implement a safe division function in Rust", "metadata": {"language": "rust", "difficulty": 5}, "runtime_key": "rust"}
+{"id": "go001", "prompt": "Write a concurrent prime number finder in Go", "metadata": {"language": "go", "difficulty": 6}, "runtime_key": "go"}
+{"id": "py002", "prompt": "Implement a simple LRU cache in Python", "metadata": {"language": "python", "difficulty": 5}, "runtime_key": "python"}

@@ -1,0 +1,5 @@
+{"id": "task_1", "prompt": "Write a Python function to calculate the factorial of a number", "metadata": {"difficulty": "easy", "category": "math"}, "expected_output": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)"}
+{"id": "task_2", "prompt": "Implement a binary search algorithm", "metadata": {"difficulty": "medium", "category": "algorithms"}, "expected_output": "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1"}
+{"id": "task_3", "prompt": "Create a function to reverse a linked list", "metadata": {"difficulty": "medium", "category": "data_structures"}}
+{"id": "task_4", "prompt": "Write a function to check if a string is a palindrome", "metadata": {"difficulty": "easy", "category": "strings"}}
+{"id": "task_5", "prompt": "Implement a simple LRU cache", "metadata": {"difficulty": "hard", "category": "data_structures"}}
