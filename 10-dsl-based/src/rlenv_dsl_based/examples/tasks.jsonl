@@ -1,0 +1,5 @@
+{"id": "task-001", "prompt": "Write a function that adds two numbers", "difficulty": "easy", "metadata": {"language": "python"}}
+{"id": "task-002", "prompt": "Implement a binary search algorithm", "difficulty": "medium", "metadata": {"language": "python"}}
+{"id": "task-003", "prompt": "Create a function to reverse a string", "difficulty": "easy", "metadata": {"language": "javascript"}}
+{"id": "task-004", "prompt": "Implement quicksort in Rust", "difficulty": "hard", "metadata": {"language": "rust"}}
+{"id": "task-005", "prompt": "Write a function to check if a number is prime", "difficulty": "medium", "metadata": {"language": "python"}}
