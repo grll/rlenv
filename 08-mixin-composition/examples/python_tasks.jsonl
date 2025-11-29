@@ -1,0 +1,5 @@
+{"id": "task001", "prompt": "Write a Python function to reverse a string", "metadata": {"difficulty": 2, "category": "strings"}, "expected_output": "string reversed", "test_cases": [{"input": "hello", "output": "olleh"}, {"input": "world", "output": "dlrow"}]}
+{"id": "task002", "prompt": "Implement binary search in Python", "metadata": {"difficulty": 5, "category": "algorithms"}, "expected_output": "binary search implementation"}
+{"id": "task003", "prompt": "Write a function to find the factorial of a number", "metadata": {"difficulty": 3, "category": "math"}, "test_cases": [{"input": 5, "output": 120}, {"input": 0, "output": 1}]}
+{"id": "task004", "prompt": "Create a function to check if a string is a palindrome", "metadata": {"difficulty": 2, "category": "strings"}, "test_cases": [{"input": "racecar", "output": true}, {"input": "hello", "output": false}]}
+{"id": "task005", "prompt": "Implement a function to merge two sorted lists", "metadata": {"difficulty": 4, "category": "algorithms"}}
