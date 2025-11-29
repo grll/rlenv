@@ -1,0 +1,6 @@
+id,prompt,difficulty,category
+csv001,Write a function to sort a list of numbers,2,algorithms
+csv002,Create a class for a binary tree,4,data-structures
+csv003,Implement quicksort algorithm,5,algorithms
+csv004,Write a regex to validate phone numbers,3,regex
+csv005,Create a decorator for timing functions,4,decorators
