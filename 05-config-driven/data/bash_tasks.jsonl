@@ -1,0 +1,5 @@
+{"id": "bash_001", "prompt": "List all files in the current directory, sorted by size in descending order.", "metadata": {"shell": "bash", "difficulty": "easy", "category": "file-operations"}, "expected_output": "Use ls with appropriate flags"}
+{"id": "bash_002", "prompt": "Find all .txt files in the current directory and subdirectories.", "metadata": {"shell": "bash", "difficulty": "easy", "category": "file-search"}, "expected_output": "Use find command"}
+{"id": "bash_003", "prompt": "Count the number of lines in all .py files in the current directory.", "metadata": {"shell": "bash", "difficulty": "medium", "category": "text-processing"}, "expected_output": "Use wc and find commands"}
+{"id": "bash_004", "prompt": "Create a backup of all .conf files by appending .bak to their names.", "metadata": {"shell": "bash", "difficulty": "medium", "category": "file-operations"}, "expected_output": "Use find and cp commands"}
+{"id": "bash_005", "prompt": "Monitor system CPU and memory usage every 5 seconds for 30 seconds.", "metadata": {"shell": "bash", "difficulty": "medium", "category": "system-monitoring"}, "expected_output": "Use top or ps commands in a loop"}

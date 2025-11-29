@@ -1,0 +1,150 @@
+# Example configuration for a code execution RL environment
+# This demonstrates the full capabilities of the config-driven framework
+
+name: code_execution_env
+max_turns: 5
+timeout: 300
+
+# Runtime configuration - supports Docker, Docker Compose, or local
+runtime:
+  type: docker
+
+  # Dynamic image selection based on task metadata
+  # This template will be rendered with task context
+  image_template: "{{ task.metadata.language }}:{{ task.metadata.version | default('latest') }}"
+
+  # Alternative: Static image
+  # image: "python:3.11"
+
+  # Alternative: Use compose rules for more complex setups
+  # compose_rules:
+  #   - when: "task.metadata.get('needs_db', False)"
+  #     compose_file: "compose/with-database.yml"
+  #   - when: "task.metadata.get('needs_redis', False)"
+  #     compose_file: "compose/with-redis.yml"
+  #   - compose_file: "compose/simple.yml"  # default (no 'when')
+
+  # Environment variables
+  environment:
+    PYTHONUNBUFFERED: "1"
+    TASK_ID: "{{ task.id }}"
+
+  # Volume mappings
+  volumes:
+    - "./workspace:/workspace"
+
+  # Port mappings (container:host)
+  ports:
+    "8000": 8000
+
+# Dataset configuration
+dataset:
+  type: jsonl
+  path: "data/coding_tasks.jsonl"
+
+  # Alternative: Load from JSON file
+  # type: json
+  # path: "data/tasks.json"
+
+  # Alternative: Load from CSV
+  # type: csv
+  # path: "data/tasks.csv"
+  # params:
+  #   id_column: "task_id"
+  #   prompt_column: "description"
+
+  # Alternative: Load from Python function
+  # type: function
+  # function: "my_tasks:load_coding_tasks"
+  # params:
+  #   difficulty: "medium"
+  #   count: 100
+
+# Reset configuration - defines the initial prompt
+reset:
+  prompt_template: |
+    You are a coding assistant helping to solve programming problems.
+
+    Problem: {{ task.prompt }}
+
+    Language: {{ task.metadata.language }}
+    {% if task.metadata.get('constraints') %}
+    Constraints: {{ task.metadata.constraints }}
+    {% endif %}
+
+    Write your solution. You can iterate and test your code.
+
+  # Optional: Initial state
+  initial_state: {}
+
+  # Optional: Setup commands to run on reset
+  setup_commands:
+    - "mkdir -p /workspace"
+    - "cd /workspace"
+
+# Step configuration - defines how actions are executed
+step:
+  type: http
+  method: POST
+  endpoint: "/execute"
+
+  # Request template - rendered with action context
+  request_template:
+    code: "{{ action }}"
+    language: "{{ task.metadata.language }}"
+    timeout: 10
+
+  # Alternative: Use string template for simpler cases
+  # request_template: "{{ action }}"
+
+  # Extract observation from response
+  observation_template: |
+    {% if response.success %}
+    Execution successful!
+    Output: {{ response.output }}
+
+    {% if response.tests_passed == response.tests_total %}
+    All tests passed! ({{ response.tests_passed }}/{{ response.tests_total }})
+    {% else %}
+    Tests: {{ response.tests_passed }}/{{ response.tests_total }} passed
+    {% endif %}
+    {% else %}
+    Execution failed!
+    Error: {{ response.error }}
+    {% endif %}
+
+  # Condition for episode termination
+  done_condition: "response.get('success', False) and response.get('tests_passed', 0) == response.get('tests_total', 1)"
+
+  # Reward rules - evaluated in order, first match wins
+  reward_rules:
+    # Perfect solution
+    - when: "response.get('tests_passed', 0) == response.get('tests_total', 1) and response.get('tests_total', 0) > 0"
+      reward: 1.0
+
+    # Partial credit
+    - when: "response.get('tests_passed', 0) > 0"
+      reward: "response['tests_passed'] / response['tests_total']"
+
+    # Execution succeeded but no tests
+    - when: "response.get('success', False)"
+      reward: 0.3
+
+    # Default - execution failed
+    - reward: 0.0
+
+# Scoring configuration - how to score complete trajectories
+scoring:
+  type: final_reward  # Use reward from final step
+
+  # Alternative scoring types:
+  # type: cumulative  # Sum all rewards
+  # type: average     # Average all rewards
+  # type: custom
+  # expression: "sum(step['reward'] for step in steps) / len(steps) if steps else 0.0"
+
+# Additional metadata
+metadata:
+  description: "Code execution environment for training coding agents"
+  version: "1.0.0"
+  author: "RL Team"
